@@ -63,7 +63,9 @@ function copyTree(fromDir: string, toDir: string): number {
   mkdirSync(toDir, { recursive: true });
   let copied = 0;
   for (const entry of readdirSync(fromDir)) {
-    if (SKIP_DIRS.has(entry)) continue;
+    // Grader output names must start with a letter, digit or _:
+    // never copy dotfiles/dotdirs (.gitignore, .git, ...) to /output.
+    if (entry.startsWith(".") || SKIP_DIRS.has(entry)) continue;
     const from = join(fromDir, entry);
     const to = join(toDir, entry);
     if (statSync(from).isDirectory()) {
